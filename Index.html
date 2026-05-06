@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>전신 부위별 운동 가이드 v3</title>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; background-color: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 40px; margin: 0; }
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { color: #2c3e50; font-size: 2.2rem; }
+        
+        .svg-container { background: white; padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 2px solid #e1e4e8; }
+        
+        .muscle { fill: #dee2e6; stroke: #adb5bd; stroke-width: 1.5; transition: all 0.3s; cursor: pointer; }
+        .muscle:hover { fill: #e74c3c; stroke: #c0392b; }
+        .label-text { pointer-events: none; font-size: 10px; font-weight: bold; fill: #495057; text-anchor: middle; }
+        .view-label { font-size: 14px; font-weight: 800; fill: #2c3e50; text-anchor: middle; }
+
+        /* 모달 스타일 */
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); }
+        .modal-content { background: white; margin: 10% auto; padding: 30px; width: 85%; max-width: 450px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: slideDown 0.4s ease-out; }
+        @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .close { float: right; font-size: 28px; cursor: pointer; color: #aaa; line-height: 20px; }
+        h2 { color: #e74c3c; border-bottom: 2px solid #f1f3f5; padding-bottom: 10px; margin-top: 0; }
+        
+        ul { list-style: none; padding: 0; }
+        .exercise-item { 
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f8f9fa; margin: 10px 0; padding: 15px; border-radius: 12px; 
+            font-weight: bold; color: #2c3e50; border-left: 5px solid #e74c3c;
+            transition: 0.2s; cursor: pointer; text-decoration: none;
+        }
+        .exercise-item:hover { background: #fff5f5; transform: scale(1.02); }
+        .btn-youtube { font-size: 0.8rem; color: white; background: #ff0000; padding: 5px 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏋️‍♂️ 전신 타겟 유튜브 가이드</h1>
+    <p>부위를 클릭하여 <b>후면 어깨</b>까지 완벽한 루틴을 만드세요!</p>
+</header>
+
+<div class="svg-container">
+    <svg width="600" height="400" viewBox="0 0 400 250">
+        <!-- FRONT 제목 -->
+        <text x="100" y="20" class="view-label">FRONT (앞)</text>
+        
+        <!-- --- 앞모습 (왼쪽) --- -->
+        <circle cx="100" cy="45" r="12" fill="#eee" stroke="#ccc"/> 
+        <path class="muscle" d="M75 65 Q100 55 125 65 L130 95 Q100 105 70 95 Z" onclick="openModal('가슴')" />
+        <text x="100" y="85" class="label-text">가슴</text>
+        <circle class="muscle" cx="60" cy="75" r="10" onclick="openModal('어깨')" />
+        <circle class="muscle" cx="140" cy="75" r="10" onclick="openModal('어깨')" />
+        <text x="60" y="78" class="label-text">어깨</text>
+        <text x="140" y="78" class="label-text">어깨</text>
+        <rect class="muscle" x="50" y="85" width="10" height="40" rx="3" onclick="openModal('이두')" />
+        <rect class="muscle" x="140" y="85" width="10" height="40" rx="3" onclick="openModal('이두')" />
+        <text x="45" y="108" class="label-text">이두</text>
+        <text x="155" y="108" class="label-text">이두</text>
+        <rect class="muscle" x="80" y="100" width="40" height="50" rx="4" onclick="openModal('복근')" />
+        <text x="100" y="130" class="label-text">복근</text>
+        <path class="muscle" d="M80 155 L90 230 L110 230 L120 155 Z" onclick="openModal('앞 허벅지')" />
+        <text x="100" y="195" class="label-text">앞 허벅지</text>
+
+
+        <!-- BACK 제목 -->
+        <text x="300" y="20" class="view-label">BACK (뒤)</text>
+
+        <!-- --- 뒷모습 (오른쪽) --- -->
+        <circle cx="300" cy="45" r="12" fill="#eee" stroke="#ccc"/> 
+        
+        <!-- 등 (역삼각형) -->
+        <path class="muscle" d="M265 65 L335 65 L315 135 L285 135 Z" onclick="openModal('등')" />
+        <text x="300" y="95" class="label-text">등 (Back)</text>
+        
+        <!-- 후면 어깨 (Back View 어깨 추가) -->
+        <circle class="muscle" cx="260" cy="75" r="10" onclick="openModal('후면 어깨')" />
+        <circle class="muscle" cx="340" cy="75" r="10" onclick="openModal('후면 어깨')" />
+        <text x="250" y="65" class="label-text">후면어깨</text>
+        <text x="350" y="65" class="label-text">후면어깨</text>
+
+        <!-- 삼두 -->
+        <rect class="muscle" x="252" y="85" width="10" height="45" rx="3" onclick="openModal('삼두')" />
+        <rect class="muscle" x="338" y="85" width="10" height="45" rx="3" onclick="openModal('삼두')" />
+        <text x="242" y="110" class="label-text">삼두</text>
+        <text x="358" y="110" class="label-text">삼두</text>
+
+        <!-- 엉덩이 -->
+        <rect class="muscle" x="275" y="138" width="50" height="25" rx="5" onclick="openModal('엉덩이')" />
+        <text x="300" y="154" class="label-text">엉덩이</text>
+
+        <!-- 햄스트링 -->
+        <path class="muscle" d="M275 165 L290 235 L310 235 L325 165 Z" onclick="openModal('햄스트링')" />
+        <text x="300" y="205" class="label-text">햄스트링</text>
+    </svg>
+</div>
+
+<!-- 모달 팝업 -->
+<div id="exerciseModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle">부위 이름</h2>
+        <div id="exerciseList"></div>
+    </div>
+</div>
+
+<script>
+    const data = {
+        '가슴': ['벤치 프레스', '덤벨 플라이', '푸쉬업', '인클라인 벤치프레스'],
+        '어깨': ['사이드 레터럴 레이즈', '오버헤드 프레스', '프론트 레이즈'],
+        '이두': ['바벨 컬', '덤벨 해머 컬', '프리처 컬'],
+        '복근': ['크런치', '레그 레이즈', '플랭크'],
+        '앞 허벅지': ['스쿼트', '레그 익스텐션', '레그 프레스'],
+        '등': ['렛풀다운', '풀업(턱걸이)', '바벨 로우', '데드리프트'],
+        '후면 어깨': ['페이스 풀', '리버스 펙덱 플라이', '벤토버 레터럴 레이즈', '리어 델트 로우'],
+        '삼두': ['트라이셉스 푸쉬다운', '라잉 트라이셉스 익스텐션', '딥스'],
+        '엉덩이': ['힙 쓰러스트', '런지', '와이드 스쿼트'],
+        '햄스트링': ['레그 컬', '루마니안 데드리프트', '스티프 레그 데드리프트']
+    };
+
+    function openModal(part) {
+        document.getElementById('modalTitle').innerText = '🔥 ' + part + ' 타겟 운동';
+        const container = document.getElementById('exerciseList');
+        
+        container.innerHTML = data[part].map(name => {
+            const searchQuery = encodeURIComponent(name + ' 자세');
+            const youtubeUrl = `https://www.youtube.com/results?search_query=${searchQuery}`;
+            
+            return `
+                <a href="${youtubeUrl}" target="_blank" class="exercise-item">
+                    <span>${name}</span>
+                    <span class="btn-youtube">자세 보기 🎬</span>
+                </a>
+            `;
+        }).join('');
+
+        document.getElementById('exerciseModal').style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById('exerciseModal').style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('exerciseModal');
+        if (event.target == modal) { closeModal(); }
+    }
+</script>
+
+</body>
+</html>
